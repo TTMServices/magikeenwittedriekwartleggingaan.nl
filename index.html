@@ -3,8 +3,8 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 		<meta name="description" content="Of je een witte driekwartlegging aan mag? Bekijk de site voor het antwoord!" />
-    <meta property="og:image" content="https://magikeenwittedriekwartleggingaan.nl/wittelegging_large.png"/>
-<meta property="og:image:secure_url" content="https://magikeenwittedriekwartleggingaan.nl/wittelegging_large.png" />
+    <meta property="og:image" content="https://ttmservices.github.io/magikeenwittedriekwartleggingaan.nl/wittelegging_large.png"/>
+<meta property="og:image:secure_url" content="https://ttmservices.github.io/magikeenwittedriekwartleggingaan.nl/wittelegging_large.png" />
 
 <title>Mag ik een witte driekwartlegging aan?</title>
 
@@ -68,53 +68,10 @@ h3 {
 </script>
 
 </head>
-<?php
-
-/////////////////////////////////////////////////////////////////////
-// This is the only portion of the code you may need to change.
-// Indicate the location of your images 
-$root = '';
-// use if specifying path from root
-//$root = $_SERVER['DOCUMENT_ROOT'];
-
-$path = 'images/';
-
-// End of user modified section 
-/////////////////////////////////////////////////////////////////////
- 
-function getImagesFromDir($path) {
-    $images = array();
-    if ( $img_dir = @opendir($path) ) {
-        while ( false !== ($img_file = readdir($img_dir)) ) {
-            // checks for gif, jpg, png
-            if ( preg_match("/(\.gif|\.jpg|\.png)$/", $img_file) ) {
-                $images[] = $img_file;
-            }
-        }
-        closedir($img_dir);
-    }
-    return $images;
-}
-
-function getRandomFromArray($ar) {
-    mt_srand( (double)microtime() * 1000000 ); // php 4.2+ not needed
-    $num = array_rand($ar);
-    return $ar[$num];
-}
-
-
-// Obtain list of images from directory 
-$imgList = getImagesFromDir($root . $path);
-
-$img = getRandomFromArray($imgList);
-?> 
-
 
 <body>
 
-
 <div id="social">
-
 				
                 
                 <div id="facebook-button">
@@ -137,31 +94,30 @@ $img = getRandomFromArray($imgList);
 
 				<div id="gplus-button">
 
-					<script type="text/javascript" src="https://apis.google.com/js/plusone.js"></script>
+						<script type="text/javascript" src="https://apis.google.com/js/plusone.js"></script>
 
-					<g:plusone size="tall" href="https://www.magikeenwittedriekwartleggingaan.nl"></g:plusone>
+						<g:plusone size="tall" href="https://www.magikeenwittedriekwartleggingaan.nl"></g:plusone>
 
 				</div>
 
 		
-
 				<div id="stumble-button">
 
-					<su:badge layout="5"></su:badge>
+						<su:badge layout="5"></su:badge>
 
-					<script type="text/javascript">
+						<script type="text/javascript">
 
-					  (function() {
+						  (function() {
 
-						var li = document.createElement('script'); li.type = 'text/javascript'; li.async = true;
+							var li = document.createElement('script'); li.type = 'text/javascript'; li.async = true;
 
-						li.src = ('https:' == document.location.protocol ? 'https:' : 'http:') + '//platform.stumbleupon.com/1/widgets.js';
+							li.src = ('https:' == document.location.protocol ? 'https:' : 'http:') + '//platform.stumbleupon.com/1/widgets.js';
 
-						var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(li, s);
+							var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(li, s);
 
 					  })();
 
-					</script>
+						</script>
 
 				</div>
 
@@ -169,11 +125,9 @@ $img = getRandomFromArray($imgList);
 
 
 
-
-
 <div class="content">
 <h1><b>Wat denk je zelf...? </b></h1>
-<a href="https://magikeenwittedriekwartleggingaan.nl/" title="Refresh!" target="_self"><img src="<?php echo $path . $img ?>" alt="Een witte driekwartlegging..." width="600" /></a>
+<a href="." title="Refresh!"><img id="legging" src="images/006ff5a53f76299e48e0e8e2a9ed4092.jpg" alt="Een witte driekwartlegging..." width="600" /></a>
 <p>
 <ins class="adsbygoogle"
      style="display:block"
@@ -202,7 +156,16 @@ Funded by Bzzz producties<br><br>
   })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
 
   ga('create', 'UA-31480210-7', 'magikeenwittedriekwartleggingaan.nl');
+
   ga('send', 'pageview');
 
-</script></body>
+</script>
+<script>
+(function(){
+  var images = ["006ff5a53f76299e48e0e8e2a9ed4092.jpg","1012793_516024675119716_1345837482_n.jpg","11472_365050376938439_1641690189_n.jpg","1236993_543481412374042_1423754529_n.jpg","260e823c740285af00ff262bcc48f625.jpg","472424_370100026378849_1252346631_o.jpg","560897_389142211141297_526117674_n.jpg","998d7443f845f032cb9f3e96dd03cd34.jpg","legginglarge.jpg","stop-de-witte-driekwart-legging-nu1.jpg","white-legging4.jpg"];
+  var pick = images[Math.floor(Math.random() * images.length)];
+  document.getElementById('legging').src = 'images/' + pick;
+})();
+</script>
+</body>
 </html>
